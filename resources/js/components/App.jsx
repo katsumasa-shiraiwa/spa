@@ -1,49 +1,68 @@
 import React from 'react';
+import ReactDOM from 'react-dom/client';
+// import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import AddTodo from './AddTodo';
+import TodoList from "./TodoList";
+import "./styles.css"
+import { useState } from "react";
 
 function App() {
-	
+
+	const [text, setText] = useState("");
+
+	/* ↓state変数「addText」を定義 */
+	const [addText, setAddText] = useState("");
+
+	/* ↓関数onClickAddTextを定義 */
+	const onClickAddText = () => {
+		setAddText(text);
+		setText("");
+	}
+
 	return (
-       <div className="container">
-           <div className="row justify-content-center">
-               <div className="col-md-8">
-                   <div className="card">
-                       <div className="card-header">ToDo App</div>
+       	// <Router>
+		// 	<div style={{ padding: 20 }}>
+		// 		<h1>Todo App</h1>
+		// 		<nav>
+		// 			<Link to="/" style={{ marginRight: 10 }}>一覧</Link>
+		// 			<Link to="/add">追加</Link>
+		// 		</nav>
+		// 		<hr />
+		// 		<Routes>
+		// 			<Route path="/" element={<TodoList />} />
+		// 			<Route path="/add" element={<AddTodo />} />
+		// 		</Routes>
+		// 	</div>
+		// </Router>
+		<div style={{ padding: 20 }}>
+			<h1>Todoリスト</h1>
+			<hr />
+			{/* <AddTodo text={setText} addText={setAddText} /> */}
+			
+			<input
+				value={text}
+				onChange={(event) => setText(event.target.value)}
+			/>
 
-                       <div className="card-body">
+			{/* ↓buttonを追加 */}
+			<button onClick={onClickAddText}>追加</button>
 
-							{ /* form */ }
-							<form>
-								<h2>タスクの追加</h2>
+			<p>リアルタイム：{text}</p>
 
-								<div className="form-group">
-									<input 
-										type="text" 
-										className="form-control" 
-										name="text" 
-										autoComplete="off" />
-								</div>
-								
-								<button 
-									type="submit"
-									className="btn btn-primary"
-									>追加</button>
-							</form>
-
-							{ /* list */ }
-							<div className="todo-list mt-3">
-								<h2>タスク一覧</h2>
-								<ul>
-									<li><input type="checkbox" /> あいうえお</li>
-									<li><input type="checkbox" checked /> かきくけこ</li>
-								</ul>
-							</div>
-                           
-						</div>
-                   </div>
-               </div>
-           </div>
-       </div>
+			{/* ↓pタグを追加 */}
+			<p>ボタンクリック：{addText}</p>
+		</div>
    );
 }
 
 export default App;
+
+if (document.getElementById('app')) {
+	const Index = ReactDOM.createRoot(document.getElementById("app"));
+
+	Index.render(
+		<React.StrictMode>
+			<App/>
+		</React.StrictMode>
+	)
+}

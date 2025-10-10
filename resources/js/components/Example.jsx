@@ -34,7 +34,7 @@ function Example() {
 								<h2>タスク一覧</h2>
 								<ul>
 									<li><input type="checkbox" /> あいうえお</li>
-									<li><input type="checkbox" checked /> かきくけこ</li>
+									<li><input type="checkbox" defaultChecked /> かきくけこ</li>
 								</ul>
 							</div>
                            
@@ -48,8 +48,8 @@ function Example() {
 
 export default Example;
 
-if (document.getElementById('app')) {
-    const Index = ReactDOM.createRoot(document.getElementById("app"));
+if (document.getElementById('example')) {
+    const Index = ReactDOM.createRoot(document.getElementById("example"));
 
     Index.render(
         <React.StrictMode>
