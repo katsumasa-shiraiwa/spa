@@ -8,12 +8,15 @@ import { useState } from "react";
 
 function App() {
 	const [text, setText] = useState("");
+
+	const initialState = [];
+
 	/* ↓state変数「addText」を定義 */
-	const [addText, setAddText] = useState("");
+	const [addText, setAddText] = useState(initialState);
 
 	/* ↓関数onClickAddTextを定義 */
 	const onClickAddText = () => {
-		setAddText(text);
+		setAddText([...addText,text]);
 		setText("");
 	}
 	
@@ -27,7 +30,11 @@ function App() {
 				setText={setText}
 				onClickAddText={onClickAddText}
 			/>
-			<span>ボタンクリック：{addText}</span>
+			{addText.map((text, index) => (
+				<li key={index}>
+					{text}
+				</li>
+			))}
 		</div>
    );
 }
