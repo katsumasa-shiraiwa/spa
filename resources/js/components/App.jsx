@@ -9,16 +9,32 @@ import { useState } from "react";
 function App() {
 	const [text, setText] = useState("");
 
-	const initialState = [];
+	// const [updText, setUpdText] = useState([]);
 
 	/* ↓state変数「addText」を定義 */
-	const [addText, setAddText] = useState(initialState);
+	const [addText, setAddText] = useState([]);
 
 	/* ↓関数onClickAddTextを定義 */
 	const onClickAddText = () => {
 		setAddText([...addText,text]);
 		setText("");
 	}
+
+	const onClickDelText = (i) => {
+		setAddText(addText.filter((text, index) => index !== i));
+	}
+
+	// const inputUpdText = (item,index) => {
+	// 	setUpdText(prevArray => [
+	// 		...prevArray.slice(0, index),
+	// 		item,
+	// 		...prevArray.slice(index)
+	// 	]);
+	// }
+
+	// const onClickUpdText = (i) => {
+	// 	setAddText(addText.filter((text, index) => index !== i));
+	// }
 	
 
 	return (
@@ -33,6 +49,9 @@ function App() {
 			{addText.map((text, index) => (
 				<li key={index}>
 					{text}
+					<button onClick={() => onClickDelText(index)}>
+						削除
+					</button>
 				</li>
 			))}
 		</div>
