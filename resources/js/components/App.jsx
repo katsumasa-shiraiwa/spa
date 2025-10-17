@@ -9,8 +9,6 @@ import { useState } from "react";
 function App() {
 	const [text, setText] = useState("");
 
-	// const [updText, setUpdText] = useState([]);
-
 	/* ↓state変数「addText」を定義 */
 	const [addText, setAddText] = useState([]);
 
@@ -21,20 +19,13 @@ function App() {
 	}
 
 	const onClickDelText = (i) => {
-		setAddText(addText.filter((text, index) => index !== i));
+		setAddText(addText.filter((item, index) => index !== i));
 	}
 
-	// const inputUpdText = (item,index) => {
-	// 	setUpdText(prevArray => [
-	// 		...prevArray.slice(0, index),
-	// 		item,
-	// 		...prevArray.slice(index)
-	// 	]);
-	// }
-
-	// const onClickUpdText = (i) => {
-	// 	setAddText(addText.filter((text, index) => index !== i));
-	// }
+	const onClickUpdText = (i) => {
+		setAddText(addText.map((item, index) => index === i ? text : item));
+		setText("");
+	}
 	
 
 	return (
@@ -48,10 +39,15 @@ function App() {
 			/>
 			{addText.map((text, index) => (
 				<li key={index}>
-					{text}
-					<button onClick={() => onClickDelText(index)}>
-						削除
-					</button>
+					・{text}
+					<div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+						<button onClick={() => onClickUpdText(index)}>
+							更新
+						</button>
+						<button onClick={() => onClickDelText(index)}>
+							削除
+						</button>
+					</div>
 				</li>
 			))}
 		</div>
