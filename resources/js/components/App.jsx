@@ -27,10 +27,16 @@ function App() {
 		setText("");
 	}
 	
+	const onClickDelAll = () => {
+		setAddText([]);
+	}
 
 	return (
 		<div style={{ padding: 20 }}>
 			<h1>Todoリスト</h1>
+			<button onClick={onClickDelAll}>
+				全削除
+			</button>
 			<hr />
 			<AddTodo 
 				text={text}
