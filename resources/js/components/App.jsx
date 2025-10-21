@@ -43,7 +43,12 @@ function App() {
 				setText={setText}
 				onClickAddText={onClickAddText}
 			/>
-			{addText.map((text, index) => (
+			<TodoList
+				addText={addText}
+				onClickUpdText={onClickUpdText}
+				onClickDelText={onClickDelText}
+			/>
+			{/* {addText.map((text, index) => (
 				<li key={index}>
 					・{text}
 					<div style={{ display: 'flex', justifyContent: 'flex-end' }}>
@@ -55,7 +60,7 @@ function App() {
 						</button>
 					</div>
 				</li>
-			))}
+			))} */}
 		</div>
    );
 }
