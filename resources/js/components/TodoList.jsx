@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 function TodoList({addText,onClickUpdText,onClickDelText}) {
   
   return (
-    <div className="container">
+    <div className="containerList">
       <h2>
         Todo一覧
       </h2>
