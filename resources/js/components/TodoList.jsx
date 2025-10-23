@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-function TodoList({addText,onClickUpdText,onClickDelText}) {
+function TodoList({addText,onClickUpdText,onClickDelText,onClickCompleteText}) {
   
   return (
     <div className="containerList">
@@ -12,6 +12,9 @@ function TodoList({addText,onClickUpdText,onClickDelText}) {
             <li key={index}>
               ・{text}
               <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                <button onClick={() => onClickCompleteText(index)}>
+                  完了
+                </button>
                 <button onClick={() => onClickUpdText(index)}>
                   更新
                 </button>

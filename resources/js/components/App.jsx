@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 // import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import AddTodo from './AddTodo';
 import TodoList from "./TodoList";
+import TodoCompleteList from "./TodoCompleteList";
 import "./styles.css"
 import { useState } from "react";
 
@@ -11,6 +12,8 @@ function App() {
 
 	/* ↓state変数「addText」を定義 */
 	const [addText, setAddText] = useState([]);
+
+	const [completeText, setCompleteText] = useState([]);
 
 	/* ↓関数onClickAddTextを定義 */
 	const onClickAddText = () => {
@@ -31,6 +34,11 @@ function App() {
 		setAddText([]);
 	}
 
+	const onClickCompleteText = (i) =>{
+		setCompleteText([...completeText,addText[i]]);
+		setAddText(addText.filter((item, index) => index !== i));
+	}
+
 	return (
 		<div style={{ padding: 20 }}>
 			<h1>Todoリスト</h1>
@@ -47,20 +55,11 @@ function App() {
 				addText={addText}
 				onClickUpdText={onClickUpdText}
 				onClickDelText={onClickDelText}
+				onClickCompleteText={onClickCompleteText}
 			/>
-			{/* {addText.map((text, index) => (
-				<li key={index}>
-					・{text}
-					<div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-						<button onClick={() => onClickUpdText(index)}>
-							更新
-						</button>
-						<button onClick={() => onClickDelText(index)}>
-							削除
-						</button>
-					</div>
-				</li>
-			))} */}
+			<TodoCompleteList
+				completeText={completeText}
+			/>
 		</div>
    );
 }
