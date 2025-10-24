@@ -39,6 +39,10 @@ function App() {
 		setAddText(addText.filter((item, index) => index !== i));
 	}
 
+	const onClickDelCompleteText = (i) => {
+		setCompleteText(completeText.filter((item, index) => index !== i));
+	}
+
 	return (
 		<div style={{ padding: 20 }}>
 			<h1>Todoリスト</h1>
@@ -59,6 +63,7 @@ function App() {
 			/>
 			<TodoCompleteList
 				completeText={completeText}
+				onClickDelCompleteText={onClickDelCompleteText}
 			/>
 		</div>
    );

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-function TodoCompleteList({completeText}){
+function TodoCompleteList({completeText,onClickDelCompleteText}){
 
     return(
         <div className="containerList">
@@ -11,6 +11,11 @@ function TodoCompleteList({completeText}){
                 {completeText.map((text, index) => (
                     <li key={index}>
                         ・{text}
+                        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                            <button onClick={() => onClickDelCompleteText(index)}>
+                                削除
+                            </button>
+                        </div>
                     </li>
                 ))}
             </ul>
